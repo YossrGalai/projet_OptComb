@@ -1,0 +1,78 @@
+% =====================================================================
+%  Préambule — Rapport QKP (Optimisation combinatoire)
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+% babel-french absent de certaines installations : on utilise les fichiers locale (ini)
+\usepackage[provide=*]{babel}
+\babelprovide[import,main]{french}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Mathématiques ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% --- Tableaux, figures ---
+\usepackage{booktabs,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption,subcaption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={\,}}
+
+% --- Graphiques (courbes de convergence, temps en fonction de n) ---
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+% --- Algorithmes et code ---
+\usepackage[french,ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!60!black},
+  commentstyle=\color{gray},
+  stringstyle=\color{red!50!black},
+  numbers=left, numberstyle=\tiny\color{gray},
+  breaklines=true, frame=single, showstringspaces=false
+}
+
+% --- En-têtes / pieds de page ---
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small QKP}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Bibliographie (natbib + BibTeX) ---
+\usepackage[numbers,sort&compress]{natbib}
+
+% --- Hyperliens et références (à charger en dernier) ---
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[french,nameinlink]{cleveref}
+
+% --- Théorèmes ---
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{remarque}{Remarque}[chapter]
+\theoremstyle{plain}
+\newtheorem{lemme}{Lemme}[chapter]
+
+% --- Macros du projet ---
+\newcommand{\QKP}{QKP}
+\newcommand{\PLNE}{PLNE}
+\newcommand{\BB}{\textit{Branch and Bound}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bin}{\{0,1\}}
+\newcommand{\gap}{\mathrm{gap}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO : #1]}}}

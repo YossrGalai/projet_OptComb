@@ -1,0 +1,32 @@
+\chapter{M\'etaheuristiques}
+\label{chap:meta}
+
+\section{Éléments communs}
+\paragraph{Représentation.} Vecteur binaire $x\in\bin^n$.
+\paragraph{Faisabilité.} \todo{Strat\'egie : voisinages ne produisant que des solutions r\'ealisables, ou r\'eparation, ou p\'enalisation.}
+\paragraph{Évaluation incrémentale.} \todo{Gain d'un flip : $\Delta_k=(1-2x_k)\bigl(p_k+\sum_{j\ne k}p_{kj}x_j\bigr)$, mis \`a jour en $O(n)$ apr\`es chaque mouvement.}
+
+\section{Recuit simulé}
+\todo{Initialisation, voisinage (flip / swap), crit\`ere de Metropolis, sch\'ema de refroidissement ($T_0$, $\alpha$, paliers), arr\^et, param\`etres \citep{Kirkpatrick1983}.}
+
+\section{Recherche tabou}
+\todo{Voisinage, liste tabou (dur\'ee), aspiration, intensification/diversification, arr\^et \citep{Glover1989}.}
+
+\section{Algorithme génétique}
+\todo{Codage, population initiale, s\'election, croisement, mutation, r\'eparation, remplacement, arr\^et \citep{Holland1975}.}
+
+\section{Paramètres retenus}
+\begin{table}[H]
+\centering
+\caption{Param\`etres des m\'etaheuristiques apr\`es calibration.}
+\label{tab:params}
+\begin{tabular}{llll}
+\toprule
+M\'ethode & Param\`etre & Valeurs test\'ees & Valeur retenue \\
+\midrule
+Recuit simul\'e & \todo{} & \todo{} & \todo{} \\
+Recherche tabou & \todo{} & \todo{} & \todo{} \\
+Algo. g\'en\'etique & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}

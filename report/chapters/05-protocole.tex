@@ -1,0 +1,34 @@
+\chapter{Protocole exp\'erimental}
+\label{chap:protocole}
+
+\section{Instances}
+\todo{G\'en\'erateur de type Gallo--Hammer--Simeone \citep{GalloHammerSimeone1980} : densit\'es $d\in\{25,50,75,100\}\,\%$, $p_i,p_{ij}$ entiers dans $[1,100]$ (nuls avec probabilit\'e $1-d$), $w_i\in[1,50]$, $C$ tir\'ee dans $[50,\sum_i w_i]$. Graines fix\'ees. Éventuellement instances de \citet{BillionnetSoutif2004}.}
+
+\begin{table}[H]
+\centering
+\caption{Jeu d'instances.}
+\label{tab:instances}
+\begin{tabular}{lrrl}
+\toprule
+Classe & $n$ & Densit\'e (\%) & Usage \\
+\midrule
+Petites & 10, 20, 30 & 25--100 & validation des exactes \\
+Moyennes & 50, 100 & 25--100 & exactes + m\'etaheuristiques \\
+Grandes & 200, 300 & 25--100 & m\'etaheuristiques seules \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Environnement}
+\todo{Machine (CPU, RAM), OS, langage et versions, solveur, graines al\'eatoires.}
+
+\section{Mesures}
+\begin{itemize}
+  \item Qualit\'e : meilleure valeur, moyenne et \'ecart-type sur $R$ ex\'ecutions.
+  \item \'Ecart relatif \`a l'optimum (ou \`a la meilleure valeur connue) : $\gap = \dfrac{f^{*}-f}{f^{*}}\times 100$.
+  \item Temps d'ex\'ecution (temps CPU), limite de temps pour les exactes.
+  \item Robustesse : dispersion sur $R$ runs (\todo{$R=10$ \`a $30$}), boxplots.
+\end{itemize}
+
+\section{Calibration des paramètres}
+\todo{Plan d'exp\'eriences (grille / \textit{one-factor-at-a-time}), instances de calibration distinctes des instances de test.}

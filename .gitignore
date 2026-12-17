@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Instances regénérables à partir des graines (scripts/generate_instances.py)
+instances/*.json
+
+# Rapport LaTeX : fichiers de compilation
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.lof
+report/*.lot
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/chapters/*.aux
+report/main.pdf

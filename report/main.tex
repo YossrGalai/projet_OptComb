@@ -1,0 +1,69 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+
+% --- Métadonnées (à compléter) ---
+\newcommand{\auteur}{Yossr \todo{nom de famille}}
+\newcommand{\etablissement}{Facult\'e des Sciences de Tunis}
+\newcommand{\module}{Optimisation combinatoire}
+\newcommand{\annee}{2026--2027}
+\newcommand{\encadrant}{\todo{nom de l'enseignant}}
+
+\hypersetup{pdftitle={Le probl\`eme du sac \`a dos quadratique : m\'ethodes exactes et m\'etaheuristiques},
+            pdfauthor={Yossr}}
+
+\begin{document}
+\pagenumbering{roman}
+
+% ---------------------------- Page de garde ---------------------------
+\begin{titlepage}
+  \centering
+  {\large \etablissement \par}
+  \vspace{0.5cm}
+  {\large Module : \module \par}
+  \vspace{3cm}
+  {\Huge\bfseries Le probl\`eme du sac \`a dos quadratique (\QKP)\par}
+  \vspace{0.6cm}
+  {\Large M\'ethodes exactes et m\'etaheuristiques :\\ \'etude comparative \par}
+  \vspace{2cm}
+  {\large Projet individuel \par}
+  \vspace{3cm}
+  {\large \textbf{R\'ealis\'e par :} \auteur \par}
+  \vspace{0.3cm}
+  {\large \textbf{Encadrant :} \encadrant \par}
+  \vfill
+  {\large Ann\'ee universitaire \annee \par}
+\end{titlepage}
+
+% ------------------------------ Résumé --------------------------------
+\chapter*{R\'esum\'e}
+\addcontentsline{toc}{chapter}{R\'esum\'e}
+\todo{R\'esum\'e de 150 \`a 250 mots : probl\`eme, 6 m\'ethodes, protocole, r\'esultat principal. \`A r\'ediger en dernier.}
+
+\medskip
+\noindent\textbf{Mots-cl\'es :} optimisation combinatoire, sac \`a dos quadratique, programmation lin\'eaire en nombres entiers, \emph{branch and bound}, recuit simul\'e, recherche tabou, algorithme g\'en\'etique.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ------------------------------ Chapitres -----------------------------
+\clearpage\pagenumbering{arabic}
+\include{chapters/01-introduction}
+\include{chapters/02-modelisation}
+\include{chapters/03-methodes-exactes}
+\include{chapters/04-metaheuristiques}
+\include{chapters/05-protocole}
+\include{chapters/06-resultats}
+\include{chapters/07-discussion}
+\include{chapters/08-conclusion}
+
+% ----------------------------- Bibliographie --------------------------
+\bibliographystyle{plainnat}
+\bibliography{biblio}
+\addcontentsline{toc}{chapter}{Bibliographie}
+
+% ------------------------------- Annexes ------------------------------
+\appendix
+\include{chapters/A-annexes}
+
+\end{document}

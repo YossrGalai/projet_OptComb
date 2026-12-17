@@ -1,0 +1,51 @@
+\chapter{D\'efinition et mod\'elisation du probl\`eme}
+\label{chap:modelisation}
+
+\section{D\'efinition formelle}
+\label{sec:def}
+On consid\`ere un ensemble de $n$ objets $N=\{1,\dots,n\}$.
+
+\paragraph{Param\`etres.}
+\begin{itemize}
+  \item $w_i \in \N^*$ : poids de l'objet $i$ ;
+  \item $C \in \N^*$ : capacit\'e du sac ;
+  \item $p_i \ge 0$ : profit individuel de l'objet $i$ ;
+  \item $p_{ij} \ge 0$ ($i<j$) : profit additionnel obtenu si $i$ et $j$ sont tous deux s\'electionn\'es.
+\end{itemize}
+
+\paragraph{Variables de d\'ecision.}
+$x_i \in \bin$ vaut $1$ si l'objet $i$ est s\'electionn\'e, $0$ sinon.
+
+\paragraph{Mod\`ele.}
+\begin{equation}
+\max \; f(x) = \sum_{i=1}^{n} p_i x_i + \sum_{i=1}^{n-1}\sum_{j=i+1}^{n} p_{ij}\, x_i x_j
+\label{eq:obj}
+\end{equation}
+\begin{align}
+\text{s.c.}\quad & \sum_{i=1}^{n} w_i x_i \le C, \label{eq:cap}\\
+& x_i \in \bin, \quad i=1,\dots,n. \label{eq:bin}
+\end{align}
+
+\begin{remarque}
+Si tous les $p_{ij}$ sont nuls, on retrouve le sac \`a dos $0$--$1$ classique. L'hypoth\`ese $w_i \le C$ pour tout $i$ \'evite les objets inutilisables ; on suppose aussi $\sum_i w_i > C$, sinon le probl\`eme est trivial.
+\end{remarque}
+
+\section{Complexit\'e et structure}
+\todo{NP-difficult\'e (le sac \`a dos $0$--$1$ est un cas particulier ; le \QKP\ est fortement NP-difficile via la r\'eduction depuis \textit{Clique}). Taille de l'espace de recherche $2^n$. Non-lin\'earit\'e : $f$ n'est pas concave en g\'en\'eral. Fonction de gain marginal : $\Delta_k(x)=p_k+\sum_{j\ne k} p_{kj}x_j$.}
+
+\section{Linéarisation}
+\label{sec:lin}
+Pour obtenir un programme lin\'eaire en nombres entiers, on introduit pour chaque paire $i<j$ une variable $y_{ij}$ repr\'esentant le produit $x_i x_j$ :
+\begin{align}
+\max \quad & \sum_{i} p_i x_i + \sum_{i<j} p_{ij}\, y_{ij} \label{eq:objlin}\\
+\text{s.c.}\quad & \sum_{i} w_i x_i \le C, \label{eq:caplin}\\
+& y_{ij} \le x_i, \quad y_{ij} \le x_j, \quad \forall\, i<j, \label{eq:y1}\\
+& y_{ij} \ge x_i + x_j - 1, \quad \forall\, i<j, \label{eq:y2}\\
+& x_i \in \bin,\; y_{ij}\in\bin \;(\text{ou } y_{ij}\in[0,1]). \label{eq:dom}
+\end{align}
+\begin{remarque}
+Lorsque tous les $p_{ij}\ge 0$ (cas des instances de Gallo--Hammer--Simeone), la contrainte~\eqref{eq:y2} est redondante \`a l'optimum, car la maximisation pousse $y_{ij}$ vers sa borne sup\'erieure ; elle est n\'ecessaire si certains $p_{ij}$ peuvent \^etre n\'egatifs. Le mod\`ele compte $n$ variables $x$ et $n(n-1)/2$ variables $y$ : la taille croît en $O(n^2)$.
+\end{remarque}
+
+\section{Jeux d'instances}
+Le protocole de g\'en\'eration est d\'etaill\'e au \cref{chap:protocole}.

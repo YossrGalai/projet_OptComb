@@ -1,0 +1,48 @@
+\chapter{M\'ethodes exactes}
+\label{chap:exactes}
+
+\section{M\'ethode 1 : PLNE lin\'earis\'ee r\'esolue par solveur}
+\label{sec:plne}
+\todo{Formulation de la \cref{sec:lin} ; solveur utilis\'e (CBC via PuLP / OR-Tools), param\`etres (limite de temps, gap), variables, contraintes, mode de r\'esolution.}
+
+\section{M\'ethode 2 : \BB}
+\label{sec:bb}
+\todo{Ordre de branchement, borne sup\'erieure (relaxation continue / bornes par gains marginaux), strat\'egie d'exploration (DFS / meilleure borne), \'elagage, structure algorithmique.}
+
+% Squelette d'algorithme (exemple de mise en forme)
+\begin{algorithm}[H]
+\caption{\BB\ pour le \QKP\ (squelette)}
+\label{alg:bb}
+\KwIn{Instance $(n, w, C, p, P)$}
+\KwOut{Solution optimale $x^*$, valeur $f^*$}
+$f^* \leftarrow$ valeur d'une solution initiale r\'ealisable\;
+Initialiser la pile avec le n\oe ud racine\;
+\While{pile non vide}{
+  D\'epiler un n\oe ud $\nu$\;
+  Calculer la borne sup\'erieure $UB(\nu)$\;
+  \lIf{$UB(\nu)\le f^*$}{\textbf{continuer} (\'elagage)}
+  \eIf{$\nu$ est une feuille r\'ealisable}{mettre \`a jour $f^*$, $x^*$}
+  {Choisir un objet $k$ ; cr\'eer les fils $x_k=1$ (si r\'ealisable) et $x_k=0$\;}
+}
+\Return{$x^*, f^*$}
+\end{algorithm}
+
+\section{M\'ethode 3 : \todo{troisi\`eme approche exacte}}
+\label{sec:exact3}
+\todo{\`A trancher : DP sur sous-ensembles (petites instances) ou autre approche r\'eellement distincte (ex. B\&B avec d\'ecomposition lagrangienne \citep{BillionnetSoutif2004}). Justifier la diff\'erence algorithmique avec les m\'ethodes 1 et 2.}
+
+\section{Synth\`ese et complexit\'e}
+\begin{table}[H]
+\centering
+\caption{Comparaison th\'eorique des m\'ethodes exactes.}
+\label{tab:exactes-theorie}
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+M\'ethode & Principe & Complexit\'e th\'eorique & Limite pratique \\
+\midrule
+\PLNE\ & \todo{} & \todo{} & \todo{} \\
+\BB\ & \todo{} & \todo{} & \todo{} \\
+M\'ethode 3 & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
