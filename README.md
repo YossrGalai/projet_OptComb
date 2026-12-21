@@ -16,6 +16,8 @@ Maximiser `f(x) = Σ p_i x_i + Σ_{i<j} p_ij x_i x_j` sous `Σ w_i x_i ≤ C`, `
     python scripts/generate_instances.py                   # instances/*.json (graines fixées)
     python scripts/run_experiments.py --methods milp branch_bound exact3 --max-n 50 --time-limit 600
     python scripts/run_experiments.py --methods sa tabu ga --runs 20 --time-limit 10
+    python scripts/plne_relaxation.py                      # -> results/plne_relaxation.csv et report/tables/plne_relaxation.tex
+    python scripts/bornes_racine.py                        # -> report/tables/bornes_racine.tex (borne B&B vs relaxation linéaire)
     python scripts/make_report_assets.py                   # -> report/tables/ et report/figures/
     cd report && make                                      # -> report/main.pdf
 
@@ -29,6 +31,7 @@ Les options de chaque script : `python scripts/<script>.py --help`.
       registry.py        liste des méthodes (nom -> module, stochastique ?, famille)
       exact/             milp.py · branch_bound.py · exact3.py
       meta/              sa.py · tabu.py · ga.py
+      heuristics.py      glouton partagé (départ à chaud PLNE, solution initiale B&B)
       reference/         brute_force.py (validation uniquement, n <= 25)
     scripts/             generate_instances · run_experiments · make_report_assets
     tests/               socle, accord des 3 exactes avec la référence, qualité des métaheuristiques
@@ -41,7 +44,7 @@ Les options de chaque script : `python scripts/<script>.py --help`.
 | Instances, évaluation, interface | `qkp/instance.py`, `evaluation.py`, `result.py` | fait, testé |
 | Référence (énumération) | `qkp/reference/brute_force.py` | fait |
 | Exacte 1 : PLNE | `qkp/exact/milp.py` | fait, testé (HiGHS via highspy, départ à chaud, p_ij de signe quelconque) |
-| Exacte 2 : Branch and Bound | `qkp/exact/branch_bound.py` | à faire |
+| Exacte 2 : Branch and Bound | `qkp/exact/branch_bound.py` | fait, testé (borne gain optimiste + sac à dos fractionnaire, p_ij de signe quelconque) |
 | Exacte 3 | `qkp/exact/exact3.py` | à faire (approche à choisir) |
 | Recuit simulé | `qkp/meta/sa.py` | à faire |
 | Recherche tabou | `qkp/meta/tabu.py` | à faire |

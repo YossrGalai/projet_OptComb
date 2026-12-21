@@ -1,0 +1,17 @@
+method,family,instance,n,density,run,seed,value,time_s,status
+milp,exacte,qkp_n10_d100_0,10,100,0,0,1943,0.042515,optimal
+milp,exacte,qkp_n10_d100_1,10,100,0,0,2015,0.066762,optimal
+milp,exacte,qkp_n10_d25_0,10,25,0,0,970,0.020828,optimal
+milp,exacte,qkp_n10_d25_1,10,25,0,0,453,0.001455,optimal
+milp,exacte,qkp_n20_d100_0,20,100,0,0,6286,0.092834,optimal
+milp,exacte,qkp_n20_d100_1,20,100,0,0,6272,0.24394,optimal
+milp,exacte,qkp_n20_d25_0,20,25,0,0,1706,0.009027,optimal
+milp,exacte,qkp_n20_d25_1,20,25,0,0,1854,0.12731,optimal
+milp,exacte,qkp_n30_d100_0,30,100,0,0,15517,2.073793,optimal
+milp,exacte,qkp_n30_d100_1,30,100,0,0,20260,1.239124,optimal
+milp,exacte,qkp_n30_d25_0,30,25,0,0,4130,0.304076,optimal
+milp,exacte,qkp_n30_d25_1,30,25,0,0,3035,0.018207,optimal
+milp,exacte,qkp_n50_d100_0,50,100,0,0,13174,3.254784,optimal
+milp,exacte,qkp_n50_d100_1,50,100,0,0,49094,18.028769,optimal
+milp,exacte,qkp_n50_d25_0,50,25,0,0,11856,1.966067,optimal
+milp,exacte,qkp_n50_d25_1,50,25,0,0,4893,2.518022,optimal
