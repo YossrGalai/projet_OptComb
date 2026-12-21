@@ -40,7 +40,7 @@ Les options de chaque script : `python scripts/<script>.py --help`.
 |---|---|---|
 | Instances, évaluation, interface | `qkp/instance.py`, `evaluation.py`, `result.py` | fait, testé |
 | Référence (énumération) | `qkp/reference/brute_force.py` | fait |
-| Exacte 1 : PLNE | `qkp/exact/milp.py` | à faire |
+| Exacte 1 : PLNE | `qkp/exact/milp.py` | fait, testé (HiGHS via highspy, départ à chaud, p_ij de signe quelconque) |
 | Exacte 2 : Branch and Bound | `qkp/exact/branch_bound.py` | à faire |
 | Exacte 3 | `qkp/exact/exact3.py` | à faire (approche à choisir) |
 | Recuit simulé | `qkp/meta/sa.py` | à faire |
