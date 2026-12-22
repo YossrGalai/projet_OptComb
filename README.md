@@ -17,7 +17,7 @@ Maximiser `f(x) = Σ p_i x_i + Σ_{i<j} p_ij x_i x_j` sous `Σ w_i x_i ≤ C`, `
     python scripts/run_experiments.py --methods milp branch_bound exact3 --max-n 50 --time-limit 600
     python scripts/run_experiments.py --methods sa tabu ga --runs 20 --time-limit 10
     python scripts/plne_relaxation.py                      # -> results/plne_relaxation.csv et report/tables/plne_relaxation.tex
-    python scripts/bornes_racine.py                        # -> report/tables/bornes_racine.tex (borne B&B vs relaxation linéaire)
+    python scripts/bornes_racine.py                        # -> report/tables/bornes_racine.tex (bornes de racine des 3 méthodes exactes)
     python scripts/make_report_assets.py                   # -> report/tables/ et report/figures/
     cd report && make                                      # -> report/main.pdf
 
@@ -45,7 +45,7 @@ Les options de chaque script : `python scripts/<script>.py --help`.
 | Référence (énumération) | `qkp/reference/brute_force.py` | fait |
 | Exacte 1 : PLNE | `qkp/exact/milp.py` | fait, testé (HiGHS via highspy, départ à chaud, p_ij de signe quelconque) |
 | Exacte 2 : Branch and Bound | `qkp/exact/branch_bound.py` | fait, testé (borne gain optimiste + sac à dos fractionnaire, p_ij de signe quelconque) |
-| Exacte 3 | `qkp/exact/exact3.py` | à faire (approche à choisir) |
+| Exacte 3 : B&B + décomposition lagrangienne | `qkp/exact/exact3.py` | fait, testé (sous-gradient, sacs à dos par programmation dynamique, p_ij de signe quelconque) |
 | Recuit simulé | `qkp/meta/sa.py` | à faire |
 | Recherche tabou | `qkp/meta/tabu.py` | à faire |
 | Algorithme génétique | `qkp/meta/ga.py` | à faire |
