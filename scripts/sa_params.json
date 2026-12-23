@@ -1,0 +1,6 @@
+{
+  "p_accept0": 0.2,
+  "t_ratio": 0.01,
+  "p_swap": 0.3,
+  "iters_factor": 2000
+}
