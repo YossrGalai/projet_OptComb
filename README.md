@@ -18,6 +18,7 @@ Maximiser `f(x) = Σ p_i x_i + Σ_{i<j} p_ij x_i x_j` sous `Σ w_i x_i ≤ C`, `
     python scripts/run_experiments.py --methods sa tabu ga --runs 20 --time-limit 10
     python scripts/plne_relaxation.py                      # -> results/plne_relaxation.csv et report/tables/plne_relaxation.tex
     python scripts/bornes_racine.py                        # -> report/tables/bornes_racine.tex (bornes de racine des 3 méthodes exactes)
+    python scripts/calibrate_sa.py --stage 1               # puis --stage 2, --stage 3, --report (calibration du recuit simulé)
     python scripts/make_report_assets.py                   # -> report/tables/ et report/figures/
     cd report && make                                      # -> report/main.pdf
 
@@ -46,13 +47,13 @@ Les options de chaque script : `python scripts/<script>.py --help`.
 | Exacte 1 : PLNE | `qkp/exact/milp.py` | fait, testé (HiGHS via highspy, départ à chaud, p_ij de signe quelconque) |
 | Exacte 2 : Branch and Bound | `qkp/exact/branch_bound.py` | fait, testé (borne gain optimiste + sac à dos fractionnaire, p_ij de signe quelconque) |
 | Exacte 3 : B&B + décomposition lagrangienne | `qkp/exact/exact3.py` | fait, testé (sous-gradient, sacs à dos par programmation dynamique, p_ij de signe quelconque) |
-| Recuit simulé | `qkp/meta/sa.py` | à faire |
+| Recuit simulé | `qkp/meta/sa.py` | fait, testé, calibré (`scripts/calibrate_sa.py`) |
 | Recherche tabou | `qkp/meta/tabu.py` | à faire |
 | Algorithme génétique | `qkp/meta/ga.py` | à faire |
 
 ## Conventions
 - Toute méthode expose `solve(inst, seed=0, time_limit=None, **params) -> Result` et construit son résultat avec `build_result`, qui revérifie la faisabilité et recalcule la valeur.
 - Les métaheuristiques utilisent `evaluation.py` (gains marginaux incrémentaux) : une seule définition de l'objectif pour les 6 méthodes.
-- Aléa : toujours `np.random.default_rng(seed)` ; la graine est enregistrée dans le CSV.
+- Aléa : générateur d'instances = `np.random.default_rng(seed)` ; métaheuristiques = `random.Random(seed)` ; la graine est enregistrée dans le CSV.
 - Branches : `main` stable ; une branche par méthode (`feat/milp`, `feat/sa`, ...), fusion une fois les tests au vert.
 - Commits : `feat:`, `fix:`, `test:`, `docs:`, `exp:` (expériences), `report:`.

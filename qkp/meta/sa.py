@@ -8,6 +8,8 @@ Voisinage : inversion d'un objet (ajout / retrait) ou échange (un objet retiré
 Acceptation de Metropolis : toujours si delta >= 0, sinon avec probabilité exp(delta / T).
 Refroidissement géométrique de T0 à T0 * t_ratio sur ``max_iters`` itérations, par paliers de n mouvements.
 T0 est calibrée automatiquement : probabilité ``p_accept0`` d'accepter un mouvement dégradant « moyen ».
+Valeurs par défaut = configuration retenue par scripts/calibrate_sa.py (p_accept0=0.2, t_ratio=1e-2, p_swap=0.3,
+max_iters = 2000 n).
 """
 from __future__ import annotations
 
@@ -37,7 +39,7 @@ def _random_feasible(inst: Instance, rng: random.Random) -> np.ndarray:
 
 
 def solve(inst: Instance, seed: int = 0, time_limit: float | None = None,
-          max_iters: int | None = None, p_accept0: float = 0.5, t_ratio: float = 1e-3,
+          max_iters: int | None = None, p_accept0: float = 0.2, t_ratio: float = 1e-2,
           p_swap: float = 0.3, init: str = "greedy", **params) -> Result:
     t_start = time.perf_counter()
     rng = random.Random(seed)
